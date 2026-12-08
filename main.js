@@ -1,4 +1,5 @@
-// Minimal progressive enhancement: theme toggle, header state, scroll reveal.
+// Minimal progressive enhancement: theme toggle, header state, copy email.
+// No scroll animations — typography carries the page.
 
 (function () {
   const root = document.documentElement;
@@ -27,28 +28,6 @@
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  // --- Scroll reveal -----------------------------------------------------
-  const reveals = document.querySelectorAll(".hero, .section");
-  if ("IntersectionObserver" in window) {
-    reveals.forEach(function (el) {
-      el.setAttribute("data-animate", "");
-    });
-    const io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-    reveals.forEach(function (el) {
-      io.observe(el);
-    });
-  }
 
   // --- Footer year -------------------------------------------------------
   const year = document.getElementById("year");
