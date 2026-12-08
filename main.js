@@ -29,7 +29,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // --- Scroll reveal -----------------------------------------------------
-  const reveals = document.querySelectorAll(".hero__copy, .section, .visual-break");
+  const reveals = document.querySelectorAll(".hero, .section");
   if ("IntersectionObserver" in window) {
     reveals.forEach(function (el) {
       el.setAttribute("data-animate", "");
