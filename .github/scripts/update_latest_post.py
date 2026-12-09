@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Keep the "Latest:" line under Writing on the homepage up to date.
+"""Update the "Latest:" line under Writing on the homepage.
 
 Reads the public RSS feed of Continuous Otherwise, takes the newest post and
 rewrites the line between the latest-post markers in index.html. Only the
-Python standard library is used, so it runs as is on GitHub.
+Python standard library is used.
+
+Run it by hand on the Mac after a new post, then commit and push index.html.
+(It used to run daily on GitHub, but Substack refuses requests from GitHub's
+servers with 403 Forbidden, so the daily job was removed.)
 
 Usage: python3 .github/scripts/update_latest_post.py [path/to/index.html]
 Prints whether the line changed. A feed that cannot be read leaves the page
-untouched and is not treated as an error, so a short Substack outage does
-not fail the daily job.
+untouched.
 """
 
 import html
