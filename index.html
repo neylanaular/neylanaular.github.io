@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neylan Ogutveren Aular — Landscape Studies</title>
-  <link rel="icon" href="https://neylanaular.com/favicon-48.png" type="image/png" sizes="48x48" />
-  <link rel="icon" href="https://neylanaular.com/favicon-192.png" type="image/png" sizes="192x192" />
-  <link rel="shortcut icon" href="https://neylanaular.com/favicon.ico" />
-  <link rel="icon" href="https://neylanaular.com/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="https://neylanaular.com/apple-touch-icon.png" />
-  <meta name="description" content="Doctoral researcher in Landscape Studies at the University of Turku exploring microplastics, waste and in/sensibility in Nordic urban environments." />
-  <meta name="keywords" content="Plastic Waste Entanglements, Microplastic Atmospheres, In/sensibility, Speculative Sensibility, Landscape Studies, Environmental Humanities, Feminist STS, Posthumanities" />
+  <title>Neylan Ogutveren Aular</title>
+  <link rel="icon" href="/favicon-48.png?v=2" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <meta name="description" content="Doctoral researcher at the University of Turku studying microplastic atmospheres: how relations with plastic take shape before we identify it as such." />
+  <meta name="keywords" content="Plastic Waste Entanglements, Microplastic Atmospheres, In/sensibility, Speculative Sensibility, Environmental Humanities, Feminist STS, Posthumanities" />
   <meta name="author" content="Neylan Ogutveren Aular" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://neylanaular.com/" />
@@ -18,18 +18,22 @@
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Neylan Ogutveren Aular" />
-  <meta property="og:title" content="Neylan Ogutveren Aular — Landscape Studies" />
-  <meta property="og:description" content="Doctoral researcher in Landscape Studies at the University of Turku exploring microplastics, waste and in/sensibility in Nordic urban environments." />
+  <meta property="og:title" content="Neylan Ogutveren Aular" />
+  <meta property="og:description" content="Doctoral researcher at the University of Turku studying microplastic atmospheres: how relations with plastic take shape before we identify it as such." />
   <meta property="og:url" content="https://neylanaular.com/" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Neylan Ogutveren Aular — Landscape Studies" />
-  <meta name="twitter:description" content="Doctoral researcher in Landscape Studies at the University of Turku exploring microplastics, waste and in/sensibility in Nordic urban environments." />
+  <meta name="twitter:title" content="Neylan Ogutveren Aular" />
+  <meta name="twitter:description" content="Doctoral researcher at the University of Turku studying microplastic atmospheres: how relations with plastic take shape before we identify it as such." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Jost:ital,wght@0,200;0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <script>
+    /* Apply a saved dark page before anything is drawn, so it doesn't flash white. */
+    try { if (localStorage.getItem("eh-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
 
   <script type="application/ld+json">
   {
@@ -51,7 +55,6 @@
       "Microplastic Atmospheres",
       "In/sensibility",
       "Speculative Sensibility",
-      "Landscape Studies",
       "Environmental Humanities",
       "Feminist STS",
       "Posthumanities"
@@ -75,29 +78,21 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a class="nav__mark" href="#top" aria-label="Home">NA</a>
+      <button id="theme-toggle" class="nav__mark" type="button" aria-label="Switch to dark page" aria-pressed="false" title="Dark page"></button>
       <ul class="nav__list">
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#project">PhD</a></li>
-        <li><a href="#meanwhile">Meanwhile app</a></li>
+        <li><a href="#research-creation">Research-Creation</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#talks">Talks</a></li>
-        <li><a href="#exhibitions">Exhibitions</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#groups">Groups</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle colour theme">
-        <span class="theme-toggle__dot" aria-hidden="true"></span>
-      </button>
     </nav>
   </header>
 
   <main id="main">
     <section id="top" class="hero">
       <h1 class="hero__name">Neylan Ogutveren&nbsp;Aular</h1>
-      <p class="hero__field"><span>Process-Relational Thinking</span> · <span>Environmental Humanities</span> · <span>Research-Creation</span></p>
       <p class="hero__lede">
         I study microplastic atmospheres, exploring how relations with plastic
         take shape before we identify it as such.
@@ -109,6 +104,45 @@
       </div>
     </section>
 
+    <section class="sheet" aria-labelledby="sheet-title">
+      <div class="sheet__head">
+        <span id="sheet-title">Field notes — Turku, 2025–2026</span>
+        <a href="https://plasticwastesensibility.substack.com/" target="_blank" rel="noopener">Plastic Waste Sensibility ↗</a>
+      </div>
+      <ol class="sheet__frames">
+        <li class="frame">
+          <a href="https://plasticwastesensibility.substack.com/p/what-crosses" target="_blank" rel="noopener">
+            <img src="assets/field/2026-05-24-what-crosses.jpg" alt="Trees by the water in spring sunlight, a bridge in the distance, Turku, May 2026." width="1200" height="900" loading="eager" />
+            <span class="frame__cap"><span class="frame__date">01 — 24.05.2026</span><span class="frame__title">What Crosses</span></span>
+          </a>
+        </li>
+        <li class="frame">
+          <a href="https://plasticwastesensibility.substack.com/p/listening-where-sound-holds-down" target="_blank" rel="noopener">
+            <img src="assets/field/2025-12-29-listening-where-sound-holds-down.jpg" alt="A snow-covered motorway seen from above, Turku, December 2025." width="1200" height="900" loading="eager" />
+            <span class="frame__cap"><span class="frame__date">02 — 29.12.2025</span><span class="frame__title">Listening Where Sound Holds Down</span></span>
+          </a>
+        </li>
+        <li class="frame">
+          <a href="https://plasticwastesensibility.substack.com/p/sonic-wear-in-a-wet-city" target="_blank" rel="noopener">
+            <img src="assets/field/2025-12-17-sonic-wear-in-a-wet-city.jpg" alt="A car passing on a wet road, blurred by its motion, Turku, December 2025." width="1200" height="809" loading="eager" />
+            <span class="frame__cap"><span class="frame__date">03 — 17.12.2025</span><span class="frame__title">Sonic Wear in a Wet City</span></span>
+          </a>
+        </li>
+        <li class="frame">
+          <a href="https://plasticwastesensibility.substack.com/p/under-construction-under-plastic" target="_blank" rel="noopener">
+            <img src="assets/field/2025-05-03-under-construction-under-plastic.jpg" alt="Buildings under construction behind a fence, with a crane, Turku, May 2025." width="1200" height="900" loading="lazy" />
+            <span class="frame__cap"><span class="frame__date">04 — 03.05.2025</span><span class="frame__title">Under Construction, Under Plastic</span></span>
+          </a>
+        </li>
+        <li class="frame">
+          <a href="https://plasticwastesensibility.substack.com/p/breathing-with-trees" target="_blank" rel="noopener">
+            <img src="assets/field/2025-04-27-breathing-with-trees.jpg" alt="Trees against clouds and sun, April 2025." width="900" height="1200" loading="lazy" />
+            <span class="frame__cap"><span class="frame__date">05 — 27.04.2025</span><span class="frame__title">Breathing with Trees</span></span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
     <section id="about" class="section">
       <div class="section__head">
         <span class="section__index">01</span>
@@ -118,7 +152,8 @@
         <p>
           I am a doctoral researcher in Landscape Studies at the University of
           Turku. I study plastic waste, particularly micro- and nanoplastics, in
-          Nordic urban environments.
+          Nordic urban environments. My work brings together process-relational
+          thinking, environmental humanities and research-creation.
         </p>
         <p>
           Our relations with waste often begin when it claims our attention: when
@@ -137,6 +172,34 @@
           it is recognised as plastic, and what ethical responses might emerge
           from that involvement.
         </p>
+
+        <div class="facts">
+          <div id="groups" class="facts__row">
+            <h3 class="facts__label">Networks</h3>
+            <ul class="facts__list">
+              <li>
+                <a class="facts__name" href="https://posthumanitieshub.net/meet-the-group/neylan-ogutveren-aular/" target="_blank" rel="noopener">The Posthumanities Hub ↗</a>
+                <span class="facts__note">Member — an international research group working across feminist posthumanities, environmental humanities, and more-than-human inquiry.</span>
+              </li>
+              <li>
+                <span class="facts__name">JUNO Doctoral Programme in the Humanities</span>
+                <span class="facts__note">Doctoral researcher and funded fellow — University of Turku.</span>
+              </li>
+            </ul>
+          </div>
+          <div id="writing" class="facts__row">
+            <h3 class="facts__label">Writing</h3>
+            <ul class="facts__list">
+              <li>
+                <a class="facts__name" href="https://continuousotherwise.substack.com/" target="_blank" rel="noopener"><em>Continuous Otherwise</em> ↗</a>
+                <span class="facts__note">A personal blog on Substack: short reflections that follow ordinary moments as they become sites of thinking and becoming.</span>
+                <!-- latest-post:start (updated daily by .github/workflows/update-latest-post.yml) -->
+                <span class="facts__note">Latest: <a href="https://continuousotherwise.substack.com/p/individuation-before-the-individual" target="_blank" rel="noopener"><em>Individuation Before the Individual</em></a> · 2 January 2026</span>
+                <!-- latest-post:end -->
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -146,12 +209,19 @@
         <h2 class="section__title">Research</h2>
       </div>
       <div class="section__body">
-        <ul class="tags" aria-label="Research keywords">
-          <li class="tag">Plastic Waste Entanglements</li>
-          <li class="tag">Microplastic Atmospheres</li>
-          <li class="tag">In/sensibility</li>
-          <li class="tag">Speculative Sensibility</li>
-        </ul>
+        <article id="project" class="feature">
+          <p class="feature__kicker">Doctoral dissertation · in progress</p>
+          <h3 class="feature__title">Plastic Waste Entanglements: Sensory Encounters in the Urbanscape of Turku</h3>
+          <p class="feature__text">
+            The dissertation explores how relations with plastic waste take shape
+            in everyday urban life, often before plastic is recognised as
+            plastic. Developing the concept of in/sensibility, it asks how
+            embodied and speculative forms of inquiry can attend to these
+            relations, and what ethical responses might emerge from them.
+          </p>
+        </article>
+
+        <p class="feature__kicker">Themes</p>
         <ul class="cards">
           <li class="card">
             <h3 class="card__title">Plastic Waste Entanglements</h3>
@@ -183,26 +253,6 @@
             </p>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <section id="project" class="section">
-      <div class="section__head">
-        <span class="section__index">03</span>
-        <h2 class="section__title">PhD Project</h2>
-      </div>
-      <div class="section__body">
-        <article class="feature">
-          <p class="feature__kicker">Doctoral dissertation · in progress</p>
-          <h3 class="feature__title">Plastic Waste Entanglements: Sensory Encounters in the Urbanscape of Turku</h3>
-          <p class="feature__text">
-            The dissertation explores how relations with plastic waste take shape
-            in everyday urban life, often before plastic is recognised as
-            plastic. Developing the concept of in/sensibility, it asks how
-            embodied and speculative forms of inquiry can attend to these
-            relations, and what ethical responses might emerge from them.
-          </p>
-        </article>
 
         <aside class="callout" aria-label="Participatory stage of the project">
           <p class="callout__kicker">Participatory stage · 26 July – 26 August 2026</p>
@@ -224,25 +274,6 @@
             </div>
           </div>
         </aside>
-
-        <article class="feature">
-          <p class="feature__kicker">Walking scores · companion booklet</p>
-          <h3 class="feature__title">A Walking Scores Companion</h3>
-          <p class="feature__text">
-            A set of scores for walking with microplastics, written for
-            <em>Walking Try-Outs: Microplastics</em>. A score is a set of
-            conditions for practice: it offers orientation without determining
-            direction. The scores accompany walks already part of everyday life
-            and leave open what may emerge.
-          </p>
-          <p class="feature__meta">
-            Accompanies a chapter in <em>Walking as Research Praxis</em>, eds. C. A. Taylor &amp; N. Fairchild (Routledge, in press) ·
-            <a href="https://doi.org/10.5281/zenodo.23160829" target="_blank" rel="noopener">DOI</a>
-          </p>
-          <p class="feature__actions">
-            <a class="btn" href="/walking-scores/">Read the companion</a>
-          </p>
-        </article>
 
         <div class="notes-head">
           <h3 class="notes-head__title">Field notes &amp; news</h3>
@@ -283,14 +314,14 @@
       </div>
     </section>
 
-    <section id="meanwhile" class="section">
+    <section id="research-creation" class="section">
       <div class="section__head">
-        <span class="section__index">04</span>
-        <h2 class="section__title">Meanwhile Companion</h2>
+        <span class="section__index">03</span>
+        <h2 class="section__title">Research-Creation</h2>
       </div>
       <div class="section__body">
-        <article class="feature">
-          <p class="feature__kicker">Research-creation · iOS application</p>
+        <article id="meanwhile" class="feature">
+          <p class="feature__kicker">Meanwhile Companion · iOS application</p>
           <h3 class="feature__title">Meanwhile Companion explores how questions emerge from everyday encounters.</h3>
           <p class="feature__text">
             It is a research-creation project expressed as a quiet iOS app: an
@@ -312,12 +343,45 @@
             <a class="btn" href="https://meanwhilecompanion.com" target="_blank" rel="noopener">Download the app ↗</a>
           </p>
         </article>
+
+        <article id="walking-scores" class="feature">
+          <p class="feature__kicker">Walking scores · companion booklet</p>
+          <h3 class="feature__title">A Walking Scores Companion</h3>
+          <p class="feature__text">
+            A set of scores for walking with microplastics, written for
+            <em>Walking Try-Outs: Microplastics</em>. A score is a set of
+            conditions for practice: it offers orientation without determining
+            direction. The scores accompany walks already part of everyday life
+            and leave open what may emerge.
+          </p>
+          <p class="feature__meta">
+            Accompanies a chapter in <em>Walking as Research Praxis</em>, eds. C. A. Taylor &amp; N. Fairchild (Routledge, in press) ·
+            <a href="https://doi.org/10.5281/zenodo.23160829" target="_blank" rel="noopener">DOI</a>
+          </p>
+          <p class="feature__actions">
+            <a class="btn" href="/walking-scores/">Read the companion</a>
+          </p>
+        </article>
+
+        <article id="exhibitions" class="feature">
+          <p class="feature__kicker">Sound installation · 2026</p>
+          <h3 class="feature__title">The Sound of Wear</h3>
+          <p class="feature__meta">
+            <em>Selective Visibility</em> · Mercato Metropolitano Wood Wharf, London · 7–13 June 2026
+          </p>
+          <p class="feature__text">
+            A sound installation made from traffic recordings in rainy, snowy,
+            and dry conditions in Turku. It attends to the shared friction of
+            tires and road — the same event that makes traffic audible and sheds
+            microplastic particles into the city, often unnoticed.
+          </p>
+        </article>
       </div>
     </section>
 
     <section id="publications" class="section">
       <div class="section__head">
-        <span class="section__index">05</span>
+        <span class="section__index">04</span>
         <h2 class="section__title">Publications</h2>
       </div>
       <div class="section__body">
@@ -367,7 +431,7 @@
 
     <section id="talks" class="section">
       <div class="section__head">
-        <span class="section__index">06</span>
+        <span class="section__index">05</span>
         <h2 class="section__title">Talks</h2>
       </div>
       <div class="section__body">
@@ -416,84 +480,9 @@
       </div>
     </section>
 
-    <section id="exhibitions" class="section">
+    <section id="contact" class="section section--ink">
       <div class="section__head">
-        <span class="section__index">07</span>
-        <h2 class="section__title">Exhibitions</h2>
-      </div>
-      <div class="section__body">
-        <article class="feature">
-          <p class="feature__kicker">Sound installation · 2026</p>
-          <h3 class="feature__title">The Sound of Wear</h3>
-          <p class="feature__meta">
-            <em>Selective Visibility</em> · Mercato Metropolitano Wood Wharf, London · 7–13 June 2026
-          </p>
-          <p class="feature__text">
-            A sound installation made from traffic recordings in rainy, snowy,
-            and dry conditions in Turku. It attends to the shared friction of
-            tires and road — the same event that makes traffic audible and sheds
-            microplastic particles into the city, often unnoticed.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="writing" class="section">
-      <div class="section__head">
-        <span class="section__index">08</span>
-        <h2 class="section__title">Writing</h2>
-      </div>
-      <div class="section__body">
-        <article class="feature">
-          <p class="feature__kicker">Continuous Otherwise · Substack</p>
-          <h3 class="feature__title">Short reflections that follow ordinary moments as they become sites of thinking and becoming.</h3>
-          <p class="feature__text">
-            A personal blog where I think alongside the everyday — tracing how
-            small, ordinary encounters open onto larger questions of individuation,
-            perception, and change.
-          </p>
-          <p class="feature__meta">
-            Latest: <a href="https://continuousotherwise.substack.com/" target="_blank" rel="noopener"><em>Individuation Before the Individual</em></a>
-          </p>
-          <p class="feature__actions">
-            <a class="btn" href="https://continuousotherwise.substack.com/" target="_blank" rel="noopener">Read the blog ↗</a>
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="groups" class="section">
-      <div class="section__head">
-        <span class="section__index">09</span>
-        <h2 class="section__title">Groups &amp; networks</h2>
-      </div>
-      <div class="section__body">
-        <ul class="affil">
-          <li class="affil__item">
-            <div class="affil__meta">
-              <h3 class="affil__name">The Posthumanities Hub</h3>
-              <p class="affil__role">
-                Member — an international research group working across feminist
-                posthumanities, environmental humanities, and more-than-human inquiry.
-              </p>
-            </div>
-            <a class="affil__link" href="https://posthumanitieshub.net/meet-the-group/neylan-ogutveren-aular/" target="_blank" rel="noopener">Profile ↗</a>
-          </li>
-          <li class="affil__item">
-            <div class="affil__meta">
-              <h3 class="affil__name">JUNO Doctoral Programme in the Humanities</h3>
-              <p class="affil__role">
-                Doctoral researcher and funded fellow — University of Turku.
-              </p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section__head">
-        <span class="section__index">10</span>
+        <span class="section__index">06</span>
         <h2 class="section__title">Contact</h2>
       </div>
       <div class="section__body">

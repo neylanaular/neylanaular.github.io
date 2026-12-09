@@ -5,17 +5,29 @@
   const STORAGE_KEY = "eh-theme";
 
   // --- Theme -------------------------------------------------------------
-  const stored = localStorage.getItem(STORAGE_KEY);
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = stored || (prefersDark ? "dark" : "light");
+  // The page starts white for everyone; the circle switches to the black
+  // page and back, and the browser remembers the choice.
+  let stored = null;
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch (err) { stored = null; }
+  const initial = stored === "dark" ? "dark" : "light";
   root.setAttribute("data-theme", initial);
 
   const toggle = document.getElementById("theme-toggle");
+  function describe(theme) {
+    if (!toggle) return;
+    const dark = theme === "dark";
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    toggle.setAttribute("aria-label", dark ? "Switch to white page" : "Switch to dark page");
+    toggle.setAttribute("title", dark ? "White page" : "Dark page");
+  }
+  describe(initial);
+
   if (toggle) {
     toggle.addEventListener("click", function () {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem(STORAGE_KEY, next);
+      describe(next);
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (err) { /* private mode: still switches */ }
     });
   }
 
