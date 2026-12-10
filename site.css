@@ -397,6 +397,16 @@ article[id],
 .pub__venue,
 .affil__role { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
 
+/* A companion or other material attached to a talk */
+.pub__extra { margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
+.pub__extra-label {
+  margin-right: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
 /* Contact: the one black page ------------------------------------------- */
 
 .section--ink {
