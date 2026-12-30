@@ -1,7 +1,7 @@
 /* Black-and-white redesign (prototype).
    Paper and ink only: thin capitals for names and titles, a typewriter-like
    mono for every small label, field photographs as a contact sheet.
-   The Walking Scores page still uses styles.css. */
+   Used by the homepage and the Walking Scores page. */
 
 :root {
   --paper: #ffffff;
@@ -65,6 +65,10 @@ p { margin: 0; }
 
 .nav,
 .hero__links,
+.hero__back,
+.hero__byline,
+.score__kicker,
+.score__page,
 .sheet__head,
 .frame__cap,
 .section__index,
@@ -407,6 +411,59 @@ article[id],
   text-transform: uppercase;
 }
 
+/* Walking Scores page ---------------------------------------------------- */
+
+.hero--companion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gap);
+  align-items: end;
+}
+.hero__back { margin-bottom: clamp(36px, 6vh, 64px); }
+.hero__back a { text-decoration: none; }
+.hero__back a:hover { text-decoration: underline; }
+.hero__byline { margin-top: 16px; }
+
+/* The spiral from the booklet's cover, drawn with the same line as the circle */
+.spiral { display: block; width: clamp(200px, 25vw, 360px); height: auto; }
+.spiral path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The scores have no fixed order, so they carry no numbers or letters */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--rule);
+  padding: 18px 0 clamp(36px, 4vw, 56px);
+}
+.score__kicker { margin-bottom: 14px; }
+.score__kicker--list { margin-top: clamp(12px, 2vw, 28px); }
+.score__name {
+  margin: 0 0 14px;
+  font-weight: 300;
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.score__text { max-width: 58ch; }
+.score__text p + p { margin-top: 0.7em; }
+.score__page { margin-top: 18px; }
+.long-link { overflow-wrap: anywhere; }
+
 /* Contact: the one black page ------------------------------------------- */
 
 .section--ink {
@@ -433,6 +490,7 @@ article[id],
   display: flex;
   justify-content: space-between;
   gap: 16px;
+  margin-top: -1px; /* no hairline between the black band and the footer */
   padding: 0 var(--pad) 28px;
   background: var(--ink);
   color: var(--paper);
@@ -447,6 +505,8 @@ article[id],
   .section__body { grid-column: 1 / -1; }
 
   .section__head { row-gap: 18px; }
+
+  .hero--companion { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
 
   .sheet__frames {
     grid-template-columns: none;
@@ -470,7 +530,7 @@ article[id],
   article[id],
   .facts__row[id] { scroll-margin-top: 92px; }
 
-
+  .scores,
   .callout__grid { grid-template-columns: minmax(0, 1fr); }
   .callout__poster { max-width: 240px; }
 
